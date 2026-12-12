@@ -233,6 +233,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('FitTribe Privacy Policy'), findsOneWidget);
     expect(find.text('Who operates FitTribe'), findsOneWidget);
-    expect(find.textContaining('contact.to.indra@gmail.com'), findsWidgets);
+    expect(find.textContaining('ag597482@gmail.com'), findsWidgets);
   });
 }

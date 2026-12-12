@@ -26,10 +26,16 @@ const maxMediaBytes = 5 * 1024 * 1024
 
 func init() {
 	publicModules = append(publicModules, func(s *Server, v *gin.RouterGroup) {
+		if s.Config.App.MVPOnly {
+			return
+		}
 		v.PUT("/media/:id/upload", s.uploadMedia)
 		v.GET("/media/:id/content", s.downloadMedia)
 	})
 	modules = append(modules, func(s *Server, u, a *gin.RouterGroup) {
+		if s.Config.App.MVPOnly {
+			return
+		}
 		a.POST("/exercises/:id/media-upload", s.createMediaUpload)
 		a.POST("/media/:id/finalize", s.finalizeMedia)
 		a.DELETE("/media/:id", s.deleteMedia)

@@ -25,7 +25,7 @@ class _PrivacyPolicyPageState extends State<PrivacyPolicyPage> {
           return const Padding(
             padding: EdgeInsets.all(24),
             child: SelectableText(
-              'Read the privacy policy at /privacy.html or contact contact.to.indra@gmail.com.',
+              'Read the privacy policy at /privacy.html or contact ag597482@gmail.com.',
             ),
           );
         }

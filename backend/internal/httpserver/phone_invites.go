@@ -10,6 +10,9 @@ import (
 
 func init() {
 	modules = append(modules, func(s *Server, u, a *gin.RouterGroup) {
+		if s.Config.App.MVPOnly {
+			return
+		}
 		u.POST("/peer-connections", s.inviteByPhone)
 	})
 }

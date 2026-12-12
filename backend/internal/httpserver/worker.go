@@ -33,8 +33,10 @@ func RunWorker(ctx context.Context, pool *pgxpool.Pool, cfg *config.AppConfig, l
 		logger.Error("cleanup failed")
 	}
 	for {
-		if e := s.processJob(ctx); e != nil && ctx.Err() == nil {
-			logger.Error("image worker operation failed")
+		if !cfg.App.MVPOnly {
+			if e := s.processJob(ctx); e != nil && ctx.Err() == nil {
+				logger.Error("image worker operation failed")
+			}
 		}
 		select {
 		case <-ctx.Done():

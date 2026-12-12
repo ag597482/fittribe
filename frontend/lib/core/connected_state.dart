@@ -49,9 +49,12 @@ List<Json> objects(dynamic value) =>
     value is List ? value.map(object).toList() : [];
 
 class ConnectedState extends HealthState {
-  ConnectedState({LocalStore? store, HealthApi? api})
-    : store = store ?? DeviceStore(),
-      api = api ?? HealthApi(DeviceConfig.defaults()) {
+  ConnectedState({
+    LocalStore? store,
+    HealthApi? api,
+    this.extendedFeatures = false,
+  }) : store = store ?? DeviceStore(),
+       api = api ?? HealthApi(DeviceConfig.defaults()) {
     _credentialSubscription = this.store.credentialChanges.listen(
       _credentialChanged,
     );
@@ -79,6 +82,16 @@ class ConnectedState extends HealthState {
     }
   }
 
+  static const deferredRoutes = {
+    'peers',
+    'invite',
+    'sharing',
+    'peer-progress',
+    'admin-jobs',
+    'admin-reports',
+  };
+  @override
+  final bool extendedFeatures;
   final LocalStore store;
   HealthApi api;
   bool busy = false, loading = true, offline = false;
@@ -138,6 +151,7 @@ class ConnectedState extends HealthState {
   void enterPreview({bool asAdmin = false}) {}
   @override
   void go(String next) {
+    if (!extendedFeatures && deferredRoutes.contains(next)) return;
     if (next == 'peer-progress' || next == 'sharing') {
       if (!signedIn) return;
       route = next;
@@ -393,8 +407,10 @@ class ConnectedState extends HealthState {
       if (admin) {
         final results = await Future.wait([
           a.all('/admin/exercises'),
-          a.all('/admin/image-generations'),
-          a.all('/admin/reports'),
+          extendedFeatures
+              ? a.all('/admin/image-generations')
+              : Future.value(<Json>[]),
+          extendedFeatures ? a.all('/admin/reports') : Future.value(<Json>[]),
         ]);
         if (!current(g)) return;
         adminRows = results[0];
@@ -416,7 +432,9 @@ class ConnectedState extends HealthState {
           ),
           a.all('/reminders'),
           a.all('/summaries', query: {'status': 'saved'}),
-          a.all('/peer-connections'),
+          extendedFeatures
+              ? a.all('/peer-connections')
+              : Future.value(<Json>[]),
           a.send(
             'GET',
             '/progress',
@@ -844,6 +862,13 @@ class ConnectedState extends HealthState {
       body: selected ? {} : null,
     );
   });
+  List<Json> get completedWorkouts =>
+      workoutRows.where((w) => w['status'] == 'completed').toList()..sort(
+        (a, b) => (DateTime.tryParse('${b['finished_at']}') ?? DateTime(1970))
+            .compareTo(
+              DateTime.tryParse('${a['finished_at']}') ?? DateTime(1970),
+            ),
+      );
   Json exercise(String id) =>
       catalog.where((e) => e['id'] == id).firstOrNull ??
       trackedRows.where((e) => e['exercise_id'] == id).firstOrNull ??
@@ -1043,7 +1068,9 @@ class ConnectedState extends HealthState {
   Future<bool> sendPhoneInvitation(String phone) => run(() async {
     final number = peerMobileNumber(phone);
     if (number == null) {
-      throw const FormatException('Enter a valid 10-digit Indian mobile number.');
+      throw const FormatException(
+        'Enter a valid 10-digit Indian mobile number.',
+      );
     }
     final g = generation;
     await api.send('POST', '/peer-connections', body: {'phone': '+91$number'});
@@ -1053,7 +1080,10 @@ class ConnectedState extends HealthState {
       await refreshPeers();
     } catch (e) {
       if (!current(g)) return;
-      if (e is ApiException && (e.status == 401 || e.code == 'PASSWORD_CHANGE_REQUIRED')) rethrow;
+      if (e is ApiException &&
+          (e.status == 401 || e.code == 'PASSWORD_CHANGE_REQUIRED')) {
+        rethrow;
+      }
       error = 'Invitation sent. Could not refresh your connections; refresh Peers to see the latest status.';
     }
   }, reload: false);

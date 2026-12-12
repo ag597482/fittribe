@@ -98,7 +98,7 @@ class Brand extends StatelessWidget {
       decoration: const BoxDecoration(color: H.mint, shape: BoxShape.circle),
       child: Padding(
         padding: EdgeInsets.all(compact ? 7 : 12),
-        child: Image.asset('assets/images/leaf.png'),
+        child: Icon(Icons.eco_outlined, size: compact ? 24 : 40, color: H.ink),
       ),
     );
     if (compact) {
@@ -433,6 +433,13 @@ class HealthShell extends StatelessWidget {
               Icons.insights_outlined,
               Icons.groups_outlined,
             ];
+      if (!state.extendedFeatures) {
+        for (var i = routes.length - 1; i >= 0; i--) {
+          if ({'peers', 'admin-jobs', 'admin-reports'}.contains(routes[i])) {
+            routes.removeAt(i); labels.removeAt(i); icons.removeAt(i);
+          }
+        }
+      }
       final selected = math.max(0, labels.indexOf(section));
       const mobileNavRoutes = {
         'today',
@@ -604,7 +611,7 @@ class HealthShell extends StatelessWidget {
                         child: Text(
                           state.isPreview
                               ? 'LOCAL PREVIEW · Sample data · Changes reset on restart'
-                              : 'IN HEALTH · All dates and schedules use IST',
+                              : 'FITTRIBE · All dates and schedules use IST',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 9,

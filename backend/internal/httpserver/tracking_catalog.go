@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-const publicExerciseColumns = "id,name,instructions,difficulty,tracking_type,muscle_codes,equipment_codes,status,published_media_asset_id,version,created_at,updated_at"
+const publicExerciseColumns = "id,name,instructions,difficulty,tracking_type,muscle_codes,equipment_codes,status,illustration_key,published_media_asset_id,version,created_at,updated_at"
 
 func (s *Server) exercises(c *gin.Context) {
 	s.tx(c, func(ctx context.Context, tx pgx.Tx, p Principal) (any, error) {

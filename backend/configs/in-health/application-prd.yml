@@ -1,5 +1,6 @@
 # Inject secrets at deploy time. Do not put real credentials in this file.
 app:
+  mvp_only: true
   name: fittribe
   environment: prd
   listen_addr: ':8081'

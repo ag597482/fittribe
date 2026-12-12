@@ -1,5 +1,6 @@
 # Server-private configuration. Run scripts/setup-local.sh to create .env.
 app:
+  mvp_only: true
   name: fittribe
   environment: local
   listen_addr: ':8081'

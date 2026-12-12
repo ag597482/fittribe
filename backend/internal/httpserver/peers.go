@@ -13,6 +13,9 @@ import (
 
 func init() {
 	modules = append(modules, func(s *Server, u, a *gin.RouterGroup) {
+		if s.Config.App.MVPOnly {
+			return
+		}
 		u.POST("/peer-invites", s.invite)
 		u.DELETE("/peer-invites/:id", s.revokeInvite)
 		u.POST("/peer-invites/redeem", s.redeemInvite)
@@ -35,7 +38,7 @@ func secretToken() (string, error) {
 	return hex.EncodeToString(b), e
 }
 func peerPair(a, b string) (string, string) {
- a,b=strings.ToLower(a),strings.ToLower(b)
+	a, b = strings.ToLower(a), strings.ToLower(b)
 	if a > b {
 		return b, a
 	}

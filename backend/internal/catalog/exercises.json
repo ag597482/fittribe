@@ -1,0 +1,611 @@
+[
+  {
+    "key": "push-up",
+    "name": "Push-up",
+    "instructions": "Place your hands beneath your shoulders and extend your legs. Brace your trunk as you lower your chest with control, then press back up. Keep your body aligned rather than letting your hips sag.",
+    "difficulty": "intermediate",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "chest"
+    ],
+    "equipment_codes": [
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "incline-push-up",
+    "name": "Incline push-up",
+    "instructions": "Place both hands on a stable elevated bench and walk your feet back. Keep your trunk aligned as you bend your elbows and bring your chest toward the bench. Press away to return; a higher surface makes the movement easier.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "chest"
+    ],
+    "equipment_codes": [
+      "bench",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "knee-push-up",
+    "name": "Knee push-up",
+    "instructions": "Start with hands below your shoulders and knees supported on a mat. Keep a straight line from your shoulders to your knees while lowering your chest. Push through your palms to return without bending at the hips.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "chest"
+    ],
+    "equipment_codes": [
+      "mat",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "dumbbell-floor-press",
+    "name": "Dumbbell floor press",
+    "instructions": "Lie on the floor with knees bent and a dumbbell in each hand. Bend your elbows until your upper arms gently meet the floor, then press the weights above your chest. Lower slowly and avoid bouncing your elbows.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "chest"
+    ],
+    "equipment_codes": [
+      "dumbbells",
+      "mat"
+    ]
+  },
+  {
+    "key": "dumbbell-bench-press",
+    "name": "Dumbbell bench press",
+    "instructions": "Lie on a stable flat bench with your feet planted. Hold the dumbbells above your chest, then lower them with your forearms near vertical. Press back up while keeping your shoulders supported by the bench.",
+    "difficulty": "intermediate",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "chest"
+    ],
+    "equipment_codes": [
+      "dumbbells",
+      "bench"
+    ]
+  },
+  {
+    "key": "supported-dumbbell-row",
+    "name": "Supported dumbbell row",
+    "instructions": "Support one hand and knee on a stable bench and keep your back level. Pull the dumbbell toward the side of your waist without twisting your torso. Lower under control and repeat on the other side; log repetitions per side consistently.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "back"
+    ],
+    "equipment_codes": [
+      "dumbbells",
+      "bench"
+    ]
+  },
+  {
+    "key": "seated-cable-row",
+    "name": "Seated cable row",
+    "instructions": "Sit upright with your feet braced and knees slightly bent. Pull the cable handle toward your lower ribs while keeping your torso steady. Let your arms extend again without rounding your back or allowing the weight stack to drop.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "back"
+    ],
+    "equipment_codes": [
+      "cable_machine"
+    ]
+  },
+  {
+    "key": "lat-pulldown",
+    "name": "Lat pulldown",
+    "instructions": "Sit with thighs secured beneath the pads and take an even grip on the bar. Pull the bar down in front of you toward your upper chest, keeping your neck neutral. Return it slowly overhead without swinging your torso.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "back"
+    ],
+    "equipment_codes": [
+      "cable_machine"
+    ]
+  },
+  {
+    "key": "bent-over-dumbbell-row",
+    "name": "Bent-over dumbbell row",
+    "instructions": "Stand with soft knees and hinge at your hips, keeping your back neutral. Draw both dumbbells toward your waist with elbows moving behind you. Lower the weights slowly while holding the same torso position.",
+    "difficulty": "intermediate",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "back"
+    ],
+    "equipment_codes": [
+      "dumbbells"
+    ]
+  },
+  {
+    "key": "standing-band-row",
+    "name": "Standing resistance-band row",
+    "instructions": "Secure the band to a stable anchor near waist height and stand with soft knees. Pull the handles toward your waist without leaning backward. Slowly extend your arms again, keeping tension in the band; record repetitions with the same band setup for comparison.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "back"
+    ],
+    "equipment_codes": [
+      "resistance_band"
+    ]
+  },
+  {
+    "key": "seated-shoulder-press",
+    "name": "Seated dumbbell shoulder press",
+    "instructions": "Sit tall on a stable bench with feet planted and the dumbbells near shoulder height. Press upward through a comfortable range without arching your lower back. Lower the weights slowly back to your shoulders.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "shoulders"
+    ],
+    "equipment_codes": [
+      "dumbbells",
+      "bench"
+    ]
+  },
+  {
+    "key": "dumbbell-lateral-raise",
+    "name": "Dumbbell lateral raise",
+    "instructions": "Stand tall with dumbbells beside your thighs and a small bend in your elbows. Raise your arms out to the sides to about shoulder height. Lower with control, keeping your shoulders relaxed and avoiding a swinging motion.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "shoulders"
+    ],
+    "equipment_codes": [
+      "dumbbells"
+    ]
+  },
+  {
+    "key": "dumbbell-front-raise",
+    "name": "Dumbbell front raise",
+    "instructions": "Stand with dumbbells in front of your thighs and soft elbows. Raise the weights forward to about shoulder height while keeping your torso still. Lower slowly instead of letting the weights pull your arms down.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "shoulders"
+    ],
+    "equipment_codes": [
+      "dumbbells"
+    ]
+  },
+  {
+    "key": "bent-over-reverse-fly",
+    "name": "Bent-over reverse fly",
+    "instructions": "Hinge at your hips with soft knees and a neutral back. With elbows slightly bent, open your arms out to the sides. Return the dumbbells beneath your shoulders without standing up or swinging.",
+    "difficulty": "intermediate",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "shoulders"
+    ],
+    "equipment_codes": [
+      "dumbbells"
+    ]
+  },
+  {
+    "key": "standing-shoulder-press",
+    "name": "Standing dumbbell shoulder press",
+    "instructions": "Stand with feet about hip width and hold dumbbells near your shoulders. Brace your trunk and press the weights overhead through a comfortable range. Lower slowly while keeping your ribs from flaring and your back from arching.",
+    "difficulty": "intermediate",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "shoulders"
+    ],
+    "equipment_codes": [
+      "dumbbells"
+    ]
+  },
+  {
+    "key": "dumbbell-curl",
+    "name": "Standing dumbbell curl",
+    "instructions": "Stand tall holding dumbbells with palms facing forward. Bend your elbows to bring the weights toward your shoulders while keeping your upper arms still. Lower slowly without swinging or leaning backward.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "biceps"
+    ],
+    "equipment_codes": [
+      "dumbbells"
+    ]
+  },
+  {
+    "key": "hammer-curl",
+    "name": "Dumbbell hammer curl",
+    "instructions": "Hold dumbbells at your sides with palms facing inward. Bend your elbows while keeping this neutral grip and your upper arms close to your sides. Lower the weights with control and keep your torso still.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "biceps"
+    ],
+    "equipment_codes": [
+      "dumbbells"
+    ]
+  },
+  {
+    "key": "concentration-curl",
+    "name": "Concentration curl",
+    "instructions": "Sit on a bench with feet apart and support your upper arm against the inside of your thigh. Curl the dumbbell upward without moving your shoulder, then lower slowly. Repeat on the other side and log repetitions per side consistently.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "biceps"
+    ],
+    "equipment_codes": [
+      "dumbbells",
+      "bench"
+    ]
+  },
+  {
+    "key": "incline-dumbbell-curl",
+    "name": "Incline dumbbell curl",
+    "instructions": "Sit against an inclined bench and let your arms hang naturally at your sides. Curl the dumbbells toward your shoulders without bringing your upper arms forward. Lower through a comfortable range while keeping your back supported.",
+    "difficulty": "intermediate",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "biceps"
+    ],
+    "equipment_codes": [
+      "dumbbells",
+      "incline_bench"
+    ]
+  },
+  {
+    "key": "dumbbell-preacher-curl",
+    "name": "Single-arm dumbbell preacher curl",
+    "instructions": "Support the back of your upper arm on the preacher pad with your shoulder relaxed. Curl the dumbbell upward, then extend your elbow slowly through a comfortable range. Keep your arm on the pad and repeat on the other side.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "biceps"
+    ],
+    "equipment_codes": [
+      "dumbbells",
+      "preacher_bench"
+    ]
+  },
+  {
+    "key": "triceps-kickback",
+    "name": "Supported triceps kickback",
+    "instructions": "Support one hand and knee on a stable bench. Keep your working upper arm near your torso and extend the elbow to move the dumbbell backward. Bend the elbow slowly to return without swinging your shoulder; repeat on both sides.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "triceps"
+    ],
+    "equipment_codes": [
+      "dumbbells",
+      "bench"
+    ]
+  },
+  {
+    "key": "overhead-triceps-extension",
+    "name": "Seated overhead triceps extension",
+    "instructions": "Sit tall and hold one dumbbell securely overhead with both hands. Bend your elbows to lower it behind your head through a comfortable range. Extend your elbows again while keeping your upper arms steady and avoiding an arched back.",
+    "difficulty": "intermediate",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "triceps"
+    ],
+    "equipment_codes": [
+      "dumbbells",
+      "bench"
+    ]
+  },
+  {
+    "key": "cable-triceps-pushdown",
+    "name": "Cable rope triceps pushdown",
+    "instructions": "Stand facing a high cable with elbows close to your sides. Extend your elbows to push the handle downward while keeping your shoulders still. Allow the handle to rise slowly as your elbows bend again.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "triceps"
+    ],
+    "equipment_codes": [
+      "cable_machine"
+    ]
+  },
+  {
+    "key": "lying-triceps-extension",
+    "name": "Lying dumbbell triceps extension",
+    "instructions": "Lie on a stable bench with dumbbells above your shoulders. Keep your upper arms mostly still as you bend your elbows and lower the weights beside your head. Extend your elbows to return without flaring or swinging your arms.",
+    "difficulty": "intermediate",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "triceps"
+    ],
+    "equipment_codes": [
+      "dumbbells",
+      "bench"
+    ]
+  },
+  {
+    "key": "close-grip-push-up",
+    "name": "Close-grip push-up",
+    "instructions": "Place your hands slightly closer than in a regular push-up and extend your legs. Bend your elbows back near your sides while keeping your trunk aligned. Press upward without letting your hips sag; use a comfortable hand spacing.",
+    "difficulty": "intermediate",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "triceps"
+    ],
+    "equipment_codes": [
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "forearm-plank",
+    "name": "Forearm plank",
+    "instructions": "Rest on your forearms with elbows beneath your shoulders and legs extended. Lift your hips until your body forms a steady line and gently brace your trunk. Breathe normally while holding the position; end the hold when you can no longer keep that alignment.",
+    "difficulty": "beginner",
+    "tracking_type": "duration",
+    "muscle_codes": [
+      "core"
+    ],
+    "equipment_codes": [
+      "mat",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "side-plank",
+    "name": "Side plank",
+    "instructions": "Lie on your side and place your elbow beneath your shoulder. Lift your hips while supporting yourself on your forearm and feet, keeping your body aligned. Hold while breathing normally, then repeat on the other side and log hold time per side consistently.",
+    "difficulty": "intermediate",
+    "tracking_type": "duration",
+    "muscle_codes": [
+      "core"
+    ],
+    "equipment_codes": [
+      "mat",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "dead-bug",
+    "name": "Dead bug",
+    "instructions": "Lie on your back with arms raised and hips and knees bent. Slowly reach one arm behind you while extending the opposite leg, keeping your lower back steady. Return and alternate sides; count each controlled reach as one repetition.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "core"
+    ],
+    "equipment_codes": [
+      "mat",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "bird-dog",
+    "name": "Bird dog",
+    "instructions": "Start on hands and knees with a neutral back. Reach one arm forward and the opposite leg backward without rotating your hips. Return slowly and alternate sides; count each controlled reach as one repetition.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "core"
+    ],
+    "equipment_codes": [
+      "mat",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "abdominal-crunch",
+    "name": "Abdominal crunch",
+    "instructions": "Lie on your back with knees bent and feet resting on the floor. Curl your shoulders a short distance upward while keeping your neck relaxed. Lower slowly; the movement comes from your trunk rather than pulling your head forward.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "core"
+    ],
+    "equipment_codes": [
+      "mat",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "bodyweight-squat",
+    "name": "Bodyweight squat",
+    "instructions": "Stand with feet about shoulder width apart. Bend your hips and knees to lower into a comfortable squat, keeping your heels grounded and knees moving with your toes. Push through your feet to stand tall again.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "legs"
+    ],
+    "equipment_codes": [
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "goblet-squat",
+    "name": "Goblet squat",
+    "instructions": "Hold one dumbbell securely near your chest and stand with feet about shoulder width apart. Bend your hips and knees into a comfortable squat while keeping your heels grounded. Stand back up without letting the weight pull your torso forward.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "legs"
+    ],
+    "equipment_codes": [
+      "dumbbells"
+    ]
+  },
+  {
+    "key": "reverse-lunge",
+    "name": "Reverse lunge",
+    "instructions": "Stand tall and step one foot backward. Bend both knees to lower with control, keeping the front foot planted. Push through your front foot to return and alternate sides; count each lunge as one repetition.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "legs"
+    ],
+    "equipment_codes": [
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "step-up",
+    "name": "Step-up",
+    "instructions": "Place one whole foot on a stable step at a manageable height. Press through that foot to bring yourself onto the step, then lower carefully. Alternate the leading leg and count each controlled ascent as one repetition.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "legs"
+    ],
+    "equipment_codes": [
+      "step",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "wall-sit",
+    "name": "Wall sit",
+    "instructions": "Stand with your back against a wall and move your feet slightly forward. Slide down into a comfortable seated position with feet flat and knees aligned over your feet. Hold while breathing normally, then slide upward to finish.",
+    "difficulty": "beginner",
+    "tracking_type": "duration",
+    "muscle_codes": [
+      "legs"
+    ],
+    "equipment_codes": [
+      "wall",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "glute-bridge",
+    "name": "Glute bridge",
+    "instructions": "Lie on your back with knees bent and feet flat. Press through your feet and lift your hips until your shoulders, hips and knees form a line. Lower slowly without pushing into an excessive back arch.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "glutes"
+    ],
+    "equipment_codes": [
+      "mat",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "bodyweight-hip-thrust",
+    "name": "Bodyweight hip thrust",
+    "instructions": "Rest your upper back against a stable bench with feet planted and knees bent. Drive through your feet to lift your hips until your trunk is roughly level. Lower with control while keeping your chin gently tucked and avoiding a back arch.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "glutes"
+    ],
+    "equipment_codes": [
+      "bench",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "clamshell",
+    "name": "Side-lying clamshell",
+    "instructions": "Lie on your side with knees bent and feet together. Keeping your hips stacked, open your top knee while your feet remain in contact. Lower slowly without rolling your pelvis backward; repeat on both sides and log repetitions per side consistently.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "glutes"
+    ],
+    "equipment_codes": [
+      "mat",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "standing-hip-abduction",
+    "name": "Standing hip abduction",
+    "instructions": "Stand tall beside a stable support and hold it lightly for balance. Move one leg out to the side without leaning your torso or turning your toes upward. Return slowly and repeat on both sides; log repetitions per side consistently.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "glutes"
+    ],
+    "equipment_codes": [
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "donkey-kick",
+    "name": "Bent-knee donkey kick",
+    "instructions": "Begin on hands and knees with your trunk steady. Keeping one knee bent, lift that thigh behind you without arching your lower back. Lower to the starting position, then repeat on the other side and log repetitions per side consistently.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "glutes"
+    ],
+    "equipment_codes": [
+      "mat",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "standing-calf-raise",
+    "name": "Standing calf raise",
+    "instructions": "Stand tall with a stable support available for balance. Rise onto the balls of your feet without rolling your ankles outward. Lower your heels slowly to the floor and repeat without bouncing.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "calves"
+    ],
+    "equipment_codes": [
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "seated-calf-raise",
+    "name": "Seated calf raise",
+    "instructions": "Sit on a stable bench with knees bent and feet flat. Lift your heels while keeping the balls of your feet planted. Lower slowly through a comfortable range and avoid bouncing.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "calves"
+    ],
+    "equipment_codes": [
+      "bench",
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "single-leg-calf-raise",
+    "name": "Single-leg calf raise",
+    "instructions": "Stand beside a stable support and lift one foot off the floor. Rise onto the ball of your standing foot while keeping your ankle aligned. Lower slowly and repeat on both sides; log repetitions per side consistently.",
+    "difficulty": "intermediate",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "calves"
+    ],
+    "equipment_codes": [
+      "bodyweight"
+    ]
+  },
+  {
+    "key": "dumbbell-calf-raise",
+    "name": "Standing dumbbell calf raise",
+    "instructions": "Stand tall holding dumbbells at your sides. Lift both heels to rise onto the balls of your feet without swaying. Lower slowly and keep your ankles from rolling outward.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_load",
+    "muscle_codes": [
+      "calves"
+    ],
+    "equipment_codes": [
+      "dumbbells"
+    ]
+  },
+  {
+    "key": "bent-knee-calf-raise",
+    "name": "Supported bent-knee calf raise",
+    "instructions": "Stand beside a stable support with both knees slightly bent. Maintain that knee angle as you lift your heels onto the balls of your feet. Lower slowly while keeping your body steady.",
+    "difficulty": "beginner",
+    "tracking_type": "reps_only",
+    "muscle_codes": [
+      "calves"
+    ],
+    "equipment_codes": [
+      "bodyweight"
+    ]
+  }
+]

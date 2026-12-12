@@ -1,0 +1,362 @@
+[
+  {
+    "key": "push-up",
+    "file": "push-up.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "c23256f76d5d2874a74d66bf3359cc353d7be04e1486827de240890053b8e790",
+    "sha256": "8f8bf297de00c61a650cbe1c7351b9d312aa57b389c47baea6357cb90f9df639"
+  },
+  {
+    "key": "incline-push-up",
+    "file": "incline-push-up.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "8bb22248196aca744cb84c1816b17eb029c15376593c66f0f2c491fad3ccd488",
+    "sha256": "5c51c46e09ddcb6b59f96e75d05e42d3d0cb5e7b5a8b8b75e3a4a8eefb809a74"
+  },
+  {
+    "key": "knee-push-up",
+    "file": "knee-push-up.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "582b0a27bb7f3fb6dfeacb57ce0883e5f724d49ce7e104846ce42327ba6b2011",
+    "sha256": "ddd7f8d2543d68179c141b865467162141ecc84c349e28b7bd8fae1469ddb7c0"
+  },
+  {
+    "key": "dumbbell-floor-press",
+    "file": "dumbbell-floor-press.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "57f40d46044be47e6994a8e4414a95254a4ad533da9903c2709c42a2cf30fafb",
+    "sha256": "eda5c1a800751cd1707a39b7f6901bcfcbc367b7c66a4f08d333ea86d092fb76"
+  },
+  {
+    "key": "dumbbell-bench-press",
+    "file": "dumbbell-bench-press.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "0dd59039f040ca1550270fe8599a32717d80ca06a7260a6d982f42950983e183",
+    "sha256": "6f1770822c6032fc436f10ab4f0a7d9248b11ce55045a87b28ecbb28e8c9d588"
+  },
+  {
+    "key": "supported-dumbbell-row",
+    "file": "supported-dumbbell-row.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "efbfa8483d1a0db050d8284112b30dd63bc036279d678e427dd74a94785f9fc6",
+    "sha256": "e9a93440c1ce1add547e4ac0cd7d377bfc2cf7700073be4947847dda8464dd24"
+  },
+  {
+    "key": "seated-cable-row",
+    "file": "seated-cable-row.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "468f844ef4709adc341afa4adc3334b6ece812c38b149ed676734fcf17240ca4",
+    "sha256": "6c528c8450539162ea302a4596d6973fc777a2af9aee991351102ad762368c50"
+  },
+  {
+    "key": "lat-pulldown",
+    "file": "lat-pulldown.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "2442b63ecd2eb6e902a8742a5c23f1f988829e8b837382aa3db2a3776e70ad8e",
+    "sha256": "f209a6907c402e710029537184d8a1ee37e8466bbc2294d965ebf91f67c3d07d"
+  },
+  {
+    "key": "bent-over-dumbbell-row",
+    "file": "bent-over-dumbbell-row.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "a61d5e7ad99c11e97a13cd4dade6b8046bbe921f4500554c2337db4d20f672da",
+    "sha256": "3dacff933929f5f42d49896fe6a82d9e108fd12f6111ede4035b179d7891b078"
+  },
+  {
+    "key": "standing-band-row",
+    "file": "standing-band-row.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "8fb2329e53afdc56925cc3e5ca29fc0d9e1932949d2288face3599cc9c2635de",
+    "sha256": "25fb7fde622f7e4069315e13572240ba7c9de394eac40a29d5d00c69b6957ea0"
+  },
+  {
+    "key": "seated-shoulder-press",
+    "file": "seated-shoulder-press.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "d850ab4bfb45d1f5425971a8c8e5245af6a61f25b40a4d46f64bd1ab2d0bb1e5",
+    "sha256": "244aee7e4e173f6796359dd26fc2f834f6ff2900d18403d3af73d0b969f139e6"
+  },
+  {
+    "key": "dumbbell-lateral-raise",
+    "file": "dumbbell-lateral-raise.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "dad995c8d1ce09b1574be16f32693e618178cc8e4071eb4fe99bec4642689cd3",
+    "sha256": "2dd3c4fc65908fdb61b9b8d833eac9601a0ae9e79c1aeca6390564556ffdd08c"
+  },
+  {
+    "key": "dumbbell-front-raise",
+    "file": "dumbbell-front-raise.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "b2bd094014e3d6d6454537bbf40bb56a1e1e790e9e3c2cbe4a91476edcfc8570",
+    "sha256": "7c0ef90fac6d42d81c06202a11e00318697573254210b8d6dd06a7ca18607f7d"
+  },
+  {
+    "key": "bent-over-reverse-fly",
+    "file": "bent-over-reverse-fly.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "091d4b17ca78bbd64a639b4b3d72f4aea65a7fa54137113a2feb75fbaafd4253",
+    "sha256": "e5a90175727cead94c88cda28b586566463c17807c48e59fc1110f1f6dd9a4cd"
+  },
+  {
+    "key": "standing-shoulder-press",
+    "file": "standing-shoulder-press.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "a1ceeedeaab65cf1f7de8afbb087386cd9993d77f2c3003a4367d34a0564cff6",
+    "sha256": "d563982009d7413aa62195de1d69100dd9981a3a21736cb1a9767e6ba3d02209"
+  },
+  {
+    "key": "dumbbell-curl",
+    "file": "dumbbell-curl.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "fa0fb2e8036764a2a38b00eaba0ef37a4a908830bdfcd7a27e1340208dbd025c",
+    "sha256": "8727c519a93bff0e3f2b32403444d68499bd80c762be076a43f88716b8f8b84d"
+  },
+  {
+    "key": "hammer-curl",
+    "file": "hammer-curl.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "258828eb9f17850f27c2cbe491ddeb8079c79df75f667b7dbea79325c3b40856",
+    "sha256": "c51902692fa480e3bfbdf21b99b8a4158635c266be71de5c4d5d368b0ea025af"
+  },
+  {
+    "key": "concentration-curl",
+    "file": "concentration-curl.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "306142a191970d9a420a778f9e089b61edbe6d1483d8b39e5a1355c41b6ed733",
+    "sha256": "df33d01fd45459b728357f6ad7bcb07b3cc16c67f00618dca49f713889062881"
+  },
+  {
+    "key": "incline-dumbbell-curl",
+    "file": "incline-dumbbell-curl.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "baf96453b77435fe383f1fa1081693e81111294cb0898b21fdb50687d3e43ad7",
+    "sha256": "138598a7b911dba059289c6593be8d2167a4a7553288abc99ccfe32d212e6894"
+  },
+  {
+    "key": "dumbbell-preacher-curl",
+    "file": "dumbbell-preacher-curl.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "d85e601b9bd55c016194a78187d070f686316b2e0dfef8d36f54e8b567a09532",
+    "sha256": "eb9dec29ee409edf44d3293c4a5d8175223928d031fe028a719eeafde2a7338d"
+  },
+  {
+    "key": "triceps-kickback",
+    "file": "triceps-kickback.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "37755ffdb0d99d3bd11a50fa91b2037d845649135fd0ab224b13ce80bb53ae31",
+    "sha256": "9a0c8339e5e36e643556eb9a3bc2d9996641f7b707c4c5e808b7ef81871653aa"
+  },
+  {
+    "key": "overhead-triceps-extension",
+    "file": "overhead-triceps-extension.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "9f4ed8f5a346c14e5df6ea49059bb0bc835e1933e937e418ea97570ec330f0ec",
+    "sha256": "d73112881feffab5d3656319f20876756e41918cce2704a202e32182670f98df"
+  },
+  {
+    "key": "cable-triceps-pushdown",
+    "file": "cable-triceps-pushdown.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "8bc3b9973b55ddac08ea30b4d5774df9d5e155e2bddf791f0b6976308ee9de16",
+    "sha256": "b561969a25b6ff899785f24a5cab327da0f7e7a212e94b50cef60559cd30f3e3"
+  },
+  {
+    "key": "lying-triceps-extension",
+    "file": "lying-triceps-extension.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "fba84081252f554cece4a4c7eb3c2ae89890bd631ef97c7a5253901b6d533d52",
+    "sha256": "f0676e17dfe7f32c0e8cf118b5a8f1b7b6fa77f083e932952f3d35538de7bb74"
+  },
+  {
+    "key": "close-grip-push-up",
+    "file": "close-grip-push-up.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "b8d53e1d66e3eab2ed953148c86b9f9c22a15e62eada6dbd9fc60508f13caad6",
+    "sha256": "ace5413cfc7680e084620f93911cb0ab7de956af1b381feb79014f5344de3861"
+  },
+  {
+    "key": "forearm-plank",
+    "file": "forearm-plank.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "86303b184a2a5c84d0d76dd80c1e0dfbba7a2a1e68b79a2383e143aae581abf5",
+    "sha256": "4b2c3ae07cd654d72ebe29c2c095b5dcd78c24f9c0541fb49d61f43a335e2cea"
+  },
+  {
+    "key": "side-plank",
+    "file": "side-plank.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "df1e8393a55e10a000779a3172d8e098673b4eee9c5d4c2fdf2ca17bf4b4c5a7",
+    "sha256": "2fde231ed9607d0f566cbe44900b6fe443c9d7a17edae20606656af0334d59e6"
+  },
+  {
+    "key": "dead-bug",
+    "file": "dead-bug.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "9a52e3ce5807d98e2f9dc3d6fa071e3f26ba43b465de4617cdca1094e60af20d",
+    "sha256": "3f447ab85c1acfbd49326f34937254b2bde49b2150768c995e8a798f27305253"
+  },
+  {
+    "key": "bird-dog",
+    "file": "bird-dog.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "e3337d77b220f14d4f938830b27c11d90e8e00496ca9415a809ad0c9c5b8ac0a",
+    "sha256": "751ad10a0777f4e025e32828a3f0f975f8b7c1597be4e555aec34d09147bc1cb"
+  },
+  {
+    "key": "abdominal-crunch",
+    "file": "abdominal-crunch.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "3f6a8eb49370f85b917baf5196c66731c8604663035b6010f71b27424fa78443",
+    "sha256": "668f3825b71a353e3fc645957c87ec1204c5b9f25e31118ce909f1ac069257f8"
+  },
+  {
+    "key": "bodyweight-squat",
+    "file": "bodyweight-squat.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "6f54c7252655ae631b4f8f209c68aa2e37a59943e9b0888ed109001b1f1e5cb4",
+    "sha256": "3ec07c8fbb444ea342418a371d2f9fda394c599beea6ebc394c88c5af7f0c245"
+  },
+  {
+    "key": "goblet-squat",
+    "file": "goblet-squat.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "550fb2dedc3a1fff6f66ad2cc219d4cb563e8fd8ca1bae51d7a6485513d33798",
+    "sha256": "51eec34b3d18b371343a22fb58c5b0612e40952eade8f81dbf4b5d131bd8acf6"
+  },
+  {
+    "key": "reverse-lunge",
+    "file": "reverse-lunge.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "d60029c7facfbcacc11fa91d1e3455da3b439b40f76c7056ebfd7844a0e8d634",
+    "sha256": "7589a20ff99ed864fb9107f00f8a40b9d2fac8ea481046c10d1ca9563901c62d"
+  },
+  {
+    "key": "step-up",
+    "file": "step-up.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "78e21fc2f8c6bd69a19f720d8bc2ba909790a12cb93307eaae0e49623e98b7c2",
+    "sha256": "64b3ddc466ff324776392dadc0edad44490de56b294a02a3a8c457010b1574b1"
+  },
+  {
+    "key": "wall-sit",
+    "file": "wall-sit.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "27810ac928a66695a57fb16a91436097108dd32381d3f928faf73b97ffb7f732",
+    "sha256": "971d945bfe31cc89f566a713f76cb0ab9964f353e665bdef4b654a4ff9321286"
+  },
+  {
+    "key": "glute-bridge",
+    "file": "glute-bridge.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "a50a6950d563ca51b5627404f7f5c97f0198f94e503a56165ce61a2c32107e83",
+    "sha256": "45be5f1c05f5bc490e2bf49a81ab5c6354f1851083502bd60f6297c16c43cdd4"
+  },
+  {
+    "key": "bodyweight-hip-thrust",
+    "file": "bodyweight-hip-thrust.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "77d19c295da9e111a1d0c0b483d572c58cfacff62f264003aec976b76fcf598c",
+    "sha256": "354001ab2b88fe455a8132f76230c73e8c4781653038283a0e198b3c91cde4d5"
+  },
+  {
+    "key": "clamshell",
+    "file": "clamshell.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "b0a92ba2dd5a454d676b0f0d2e32500c03828783fc8c1341abc9741bcbe6eab5",
+    "sha256": "d7edea6f100c574e74e1d0582dfdce8c7e724898f3fd9c5fe3ad2d86e2f558b9"
+  },
+  {
+    "key": "standing-hip-abduction",
+    "file": "standing-hip-abduction.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "ec61f43c971d6ef804b59c4ca1687ae26d7d04deee3be01eb1a85d7615c446df",
+    "sha256": "c1875a4cfa4d2dd56af1828b4037198710a7b628a49fff6d36976662993f1f30"
+  },
+  {
+    "key": "donkey-kick",
+    "file": "donkey-kick.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "ccc7e3650b2f5112cd3e68f88022972db4f64611be093ab12c0e25d19ecf1cfe",
+    "sha256": "eb5f2e84562f132f12fc391fa5926579963843fb9194058f6e63d707a45d72bc"
+  },
+  {
+    "key": "standing-calf-raise",
+    "file": "standing-calf-raise.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "c18b7d20a92220ec8b4692451c95cc33a1411e84a78fcf45ec7c00ef6424b462",
+    "sha256": "7a76254e426d653c2851b54cfe944dcf56e9341fe60bee017b1f596d9ba959d5"
+  },
+  {
+    "key": "seated-calf-raise",
+    "file": "seated-calf-raise.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "6d593531ff429887f50b8803f11366095a55fddb4fe23f4d6b44e2e4061fe35c",
+    "sha256": "309d41601d388acbd32b515612307a3e6b062e7efaf4720fe41b076b9cadef12"
+  },
+  {
+    "key": "single-leg-calf-raise",
+    "file": "single-leg-calf-raise.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "a4b00131ce60bf6907ed03c7956a7343d016b784f87b53ed5ef83d101b431d4f",
+    "sha256": "6f0315fc3627f3614caffc10c4181d23e6c458ace441be4176b852ca954bb59f"
+  },
+  {
+    "key": "dumbbell-calf-raise",
+    "file": "dumbbell-calf-raise.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "8276b99162479ef569c067616e2beb14a94531d3527c1dbe673e0d09a80151db",
+    "sha256": "b1cec01a068250f523433e85cc5c175c7880fcc5a99cb384a887244345aaa7c6"
+  },
+  {
+    "key": "bent-knee-calf-raise",
+    "file": "bent-knee-calf-raise.webp",
+    "width": 768,
+    "height": 768,
+    "source_sha256": "dc7e7a6a4f2a242716d5f505caa8406c72478adb5fb7cde9e4d73c269734911e",
+    "sha256": "13117539b4ade363fe4b7d8b4a881ea799dd922f8bdb599c286a554a133f0572"
+  }
+]

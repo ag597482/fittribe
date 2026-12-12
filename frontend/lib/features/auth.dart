@@ -601,7 +601,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         ),
                         SizedBox(height: 5),
                         Text(
-                          'contact.to.indra@gmail.com',
+                          'ag597482@gmail.com',
                           style: TextStyle(fontWeight: FontWeight.w600),
                         ),
                       ],
@@ -624,7 +624,7 @@ class _AuthScreenState extends State<AuthScreen> {
         icon: Icons.content_copy,
         onPressed: () async {
           await Clipboard.setData(
-            const ClipboardData(text: 'contact.to.indra@gmail.com'),
+            const ClipboardData(text: 'ag597482@gmail.com'),
           );
           if (mounted) toast(context, 'Support email copied.');
         },

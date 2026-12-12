@@ -40,6 +40,7 @@ ConnectedState stateWith(
   Future<http.Response> Function(http.Request) handler, [
   MemoryStore? store,
 ]) => ConnectedState(
+  extendedFeatures: true,
   store: store ?? MemoryStore(),
   api: HealthApi(
     DeviceConfig('https://test.example'),

@@ -222,6 +222,7 @@ class ImageJob {
 }
 
 class HealthState extends ChangeNotifier {
+  bool get extendedFeatures => true;
   HealthState({this.isPreview = false}) {
     if (!isPreview) {
       habits.clear();

@@ -58,6 +58,29 @@ class _InHealthAppState extends State<InHealthApp> {
     title: 'FitTribe',
     debugShowCheckedModeBanner: false,
     theme: H.theme,
+    builder: (context, child) {
+      const expiry = String.fromEnvironment('DEMO_EXPIRES_AT');
+      if (expiry.isEmpty) return child!;
+      return Column(
+        children: [
+          Material(
+            color: H.sage,
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Text(
+                  'Temporary demo · App and demo records will be deleted at $expiry. Use test data only.',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 12, color: H.ink),
+                ),
+              ),
+            ),
+          ),
+          Expanded(child: child!),
+        ],
+      );
+    },
     home: ListenableBuilder(
       listenable: state,
       builder: (context, _) => PopScope(

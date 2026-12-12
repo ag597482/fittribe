@@ -12,6 +12,8 @@ import '../core/reminders.dart';
 import '../core/state.dart';
 import '../core/ui.dart';
 import 'device_settings.dart';
+import 'exercise_artwork.dart';
+import 'exercise_chart.dart';
 import 'privacy_policy.dart';
 import 'delete_account_dialog.dart';
 import 'invite_peer_dialog.dart';
@@ -708,18 +710,24 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
   );
   List<Widget> catalog({bool admin = false}) {
     final all = admin ? s.adminRows : s.catalog;
-    final rows = all
-        .where(
-          (e) =>
-              '${e['name']}'.toLowerCase().contains(query.toLowerCase()) &&
-              (difficulty == 'All' || e['difficulty'] == difficulty) &&
-              (equipment == 'All' ||
-                  (e['equipment_codes'] as List? ?? []).contains(equipment)) &&
-              (muscle == 'All' ||
-                  (e['muscle_codes'] as List? ?? []).contains(muscle)) &&
-              (!admin || statusFilter == 'All' || e['status'] == statusFilter),
-        )
-        .toList();
+    final rows =
+        all
+            .where(
+              (e) =>
+                  '${e['name']}'.toLowerCase().contains(query.toLowerCase()) &&
+                  (difficulty == 'All' || e['difficulty'] == difficulty) &&
+                  (equipment == 'All' ||
+                      (e['equipment_codes'] as List? ?? []).contains(
+                        equipment,
+                      )) &&
+                  (muscle == 'All' ||
+                      (e['muscle_codes'] as List? ?? []).contains(muscle)) &&
+                  (!admin ||
+                      statusFilter == 'All' ||
+                      e['status'] == statusFilter),
+            )
+            .toList()
+          ..sort((a, b) => '${a['name']}'.compareTo('${b['name']}'));
     final equipmentValues =
         all
             .expand((e) => (e['equipment_codes'] as List? ?? []).cast<String>())
@@ -779,22 +787,51 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
               ? 'No exercises yet. Create your first draft.'
               : 'No published exercises match your filters.',
         ),
-      ...rows.map(
-        (e) => block([
-          if (e['media_url'] != null) media('${e['media_url']}'),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text('${e['name']}', style: H.serif(23)),
-            subtitle: Text(
-              '${titleCase('${e['difficulty']}')} · ${titleCase('${e['tracking_type']}')}${admin ? ' · ${titleCase('${e['status']}')}' : ''}',
-            ),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              s.selectedRow = e;
-              s.go(admin ? 'admin-editor' : 'exercise-detail');
-            },
-          ),
-        ]),
+      Text(
+        '${rows.length} ${rows.length == 1 ? 'exercise' : 'exercises'}',
+        style: const TextStyle(color: H.muted),
+      ),
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final columns = constraints.maxWidth >= 1100
+              ? 3
+              : constraints.maxWidth >= 680
+              ? 2
+              : 1;
+          final width = (constraints.maxWidth - (columns - 1) * 20) / columns;
+          return Wrap(
+            spacing: 20,
+            runSpacing: 20,
+            children: rows
+                .map(
+                  (e) => SizedBox(
+                    width: width,
+                    child: block([
+                      if (e['illustration_key'] != null)
+                        ExerciseArtwork(
+                          artworkKey: '${e['illustration_key']}',
+                          name: '${e['name']}',
+                        )
+                      else if (s.extendedFeatures && e['media_url'] != null)
+                        media('${e['media_url']}'),
+                      ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text('${e['name']}', style: H.serif(23)),
+                        subtitle: Text(
+                          '${titleCase('${e['difficulty']}')} · ${titleCase('${e['tracking_type']}')}${admin ? ' · ${titleCase('${e['status']}')}' : ''}',
+                        ),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () {
+                          s.selectedRow = e;
+                          s.go(admin ? 'admin-editor' : 'exercise-detail');
+                        },
+                      ),
+                    ]),
+                  ),
+                )
+                .toList(),
+          );
+        },
       ),
     ];
   }
@@ -812,8 +849,11 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
     ),
   );
   List<Widget> exerciseDetail() {
-    final e = s.selectedRow;
-    if (e == null) return [empty('Select an exercise first.')];
+    final selectedRow = s.selectedRow;
+    if (selectedRow == null) return [empty('Select an exercise first.')];
+    final e =
+        s.catalog.where((r) => r['id'] == selectedRow['id']).firstOrNull ??
+        selectedRow;
     final selected = s.trackedRows.any((r) => r['exercise_id'] == e['id']);
     return [
       title(
@@ -821,12 +861,22 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
         subtitle:
             '${titleCase('${e['difficulty']}')} · ${titleCase('${e['tracking_type']}')}',
       ),
-      if (e['media_url'] != null) media('${e['media_url']}'),
+      if (e['illustration_key'] != null)
+        ExerciseArtwork(
+          artworkKey: '${e['illustration_key']}',
+          name: '${e['name']}',
+        )
+      else if (s.extendedFeatures && e['media_url'] != null)
+        media('${e['media_url']}'),
       block([
         Text('How to move', style: H.serif(23)),
         Text('${e['instructions'] ?? ''}', style: const TextStyle(height: 1.6)),
         row('Muscles', (e['muscle_codes'] as List? ?? []).join(', ')),
         row('Equipment', (e['equipment_codes'] as List? ?? []).join(', ')),
+        if ((e['equipment_codes'] as List? ?? []).contains('dumbbells'))
+          const Note(
+            'For dumbbell exercises, record the weight of one dumbbell consistently.',
+          ),
       ]),
       SwitchListTile(
         title: const Text('Track this exercise'),
@@ -893,6 +943,10 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
     const Note(
       'Unsent draft · Only a successfully saved, completed workout counts toward progress.',
     ),
+    if (kIsWeb)
+      const Note(
+        'Keep this tab open until you save. Reloading or closing the browser clears an unsent draft.',
+      ),
     if (s.draftFinished != null)
       const Note(
         'Save is awaiting confirmation. Retry uses the same workout and finish time. Sets are locked until this attempt is resolved.',
@@ -957,7 +1011,7 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
               decoration: InputDecoration(labelText: label),
               onChanged: (v) {
                 change(v);
-                s.persist();
+                s.changed();
               },
             ),
           ),
@@ -981,6 +1035,7 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
           number('Reps', '${set.reps}', (v) => set.reps = int.tryParse(v) ?? 0),
         ],
         Checkbox(
+          semanticLabel: 'Set ${index + 1} completed',
           value: set.completed,
           onChanged: locked
               ? null
@@ -1082,7 +1137,7 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
     title('Workout history'),
     if (s.workoutRows.isEmpty)
       empty('Your completed workouts will appear here.'),
-    ...s.workoutRows.reversed.map(
+    ...s.completedWorkouts.map(
       (w) => ListTile(
         title: Text(istDisplay(w['finished_at'])),
         subtitle: Text(
@@ -1103,6 +1158,7 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
     ),
     if (objects(e['series']).isEmpty)
       empty('No completed sets in this period.'),
+    ExerciseChart(exercise: e),
     ...objects(e['series']).map(
       (v) => row(
         '${v['local_date'] ?? v['date'] ?? ''}',
@@ -1658,6 +1714,10 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
                     .toSet()
                     .toList();
                 if (name.text.trim().isEmpty ||
+                    utf8.encode(name.text.trim()).length > 150 ||
+                    utf8.encode(instructions.text).length > 20000 ||
+                    muscleCodes.length > 30 ||
+                    equipmentCodes.length > 30 ||
                     [
                       ...muscleCodes,
                       ...equipmentCodes,
@@ -1731,37 +1791,47 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
         row('Tracking type', titleCase('${e['tracking_type']}')),
         Text('${e['instructions'] ?? ''}', style: const TextStyle(height: 1.6)),
       ]),
-      if (e['media_url'] != null) media('${e['media_url']}'),
-      if (e['pending_media_asset_id'] != null)
+      if (e['illustration_key'] != null)
+        ExerciseArtwork(
+          artworkKey: '${e['illustration_key']}',
+          name: '${e['name']}',
+        )
+      else if (s.extendedFeatures && e['media_url'] != null)
+        media('${e['media_url']}'),
+      if (s.extendedFeatures && e['pending_media_asset_id'] != null)
         const Note(
           'An approved image is pending. Publish to make it visible in the user catalog.',
         ),
       if (!archived) ...[
         action('Edit details', () => editExercise(e), secondary: true),
-        action(
-          'Upload image',
-          () => upload(e),
-          icon: Icons.upload_file,
-          secondary: true,
-        ),
-        action(
-          'Generate image',
-          () async {
-            final v = await form(
-              'Generate exercise illustration',
-              {
-                'Prompt':
-                    'A clear fitness illustration demonstrating ${e['name']}. Show correct posture against a neutral background.',
-                'Style': 'Clear fitness illustration',
-              },
-              multiline: {'Prompt'},
-              submit: 'Request image',
-            );
-            if (v != null) await s.generateImage(e, v['Prompt']!, v['Style']!);
-          },
-          icon: Icons.auto_awesome,
-          secondary: true,
-        ),
+        if (s.extendedFeatures)
+          action(
+            'Upload image',
+            () => upload(e),
+            icon: Icons.upload_file,
+            secondary: true,
+          ),
+        if (s.extendedFeatures)
+          action(
+            'Generate image',
+            () async {
+              final v = await form(
+                'Generate exercise illustration',
+                {
+                  'Prompt':
+                      'A clear fitness illustration demonstrating ${e['name']}. Show correct posture against a neutral background.',
+                  'Style': 'Clear fitness illustration',
+                },
+                multiline: {'Prompt'},
+                submit: 'Request image',
+              );
+              if (v != null) {
+                await s.generateImage(e, v['Prompt']!, v['Style']!);
+              }
+            },
+            icon: Icons.auto_awesome,
+            secondary: true,
+          ),
         action(
           'Publish exercise',
           () => s.exerciseAction(e, 'publish'),
@@ -1977,7 +2047,10 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
   ];
   @override
   Widget build(BuildContext context) {
-    final route = s.route;
+    final route =
+        !s.extendedFeatures && ConnectedState.deferredRoutes.contains(s.route)
+        ? 'unavailable'
+        : s.route;
     final section = s.admin
         ? route == 'admin-jobs'
               ? 'Image jobs'

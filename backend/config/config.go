@@ -27,6 +27,7 @@ type AppConfig struct {
 	Image    ImageSettings    `yaml:"image"`
 }
 type AppSettings struct {
+	MVPOnly     bool   `yaml:"mvp_only"`
 	Name        string `yaml:"name"`
 	Environment string `yaml:"environment"`
 	ListenAddr  string `yaml:"listen_addr"`
@@ -146,7 +147,7 @@ func Load(get func(string) string) (*AppConfig, error) {
 			*destination = splitList(raw)
 		}
 	}
-	for key, destination := range map[string]*bool{"COOKIE_SECURE": &cfg.HTTP.CookieSecure, "IMAGE_ENABLED": &cfg.Image.Enabled} {
+	for key, destination := range map[string]*bool{"MVP_ONLY": &cfg.App.MVPOnly, "COOKIE_SECURE": &cfg.HTTP.CookieSecure, "IMAGE_ENABLED": &cfg.Image.Enabled} {
 		if raw := get(key); raw != "" {
 			parsed, e := strconv.ParseBool(raw)
 			if e != nil {
