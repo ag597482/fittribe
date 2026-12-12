@@ -92,7 +92,7 @@ ${user_host}, ${admin_host} {
   }
 }
 EOF
-# Bound network usage for the two-hour demo; VM lifetime also has a platform limit.
+# Bound network usage for the temporary demo; VM lifetime also has a platform limit.
 device=$(ip route show default | awk '{print $5; exit}')
 tc qdisc replace dev "$device" root tbf rate 5mbit burst 128kb latency 400ms
 if ! docker container inspect fittribe-web >/dev/null 2>&1; then

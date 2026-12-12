@@ -1,12 +1,14 @@
 # FitTribe Google Cloud deployment
 
-Target project: `gdp-event-ay3u3u` (the owner's latest project). Deployment scripts are prepared but have **not** been run against Google Cloud. Active billing/credits and an operating budget must be established before provisioning. No production credentials or Firebase bindings are committed.
+Target project: `gdp-event-ay3u3u` (the owner's latest project). The temporary demo VM has been provisioned; see `docs/mvp-release-verification.md` for application verification. The persistent hosting scripts remain unexecuted. No production credentials or Firebase bindings are committed.
 
 ## Architecture
 
 ### Temporary demo
 
 The owner selected a short-lived demo using available event credit. `demo-create.sh` creates one `e2-medium` VM in `asia-south1-a` with an absolute two-hour deletion deadline and an auto-deleting 20 GB standard boot disk. `demo-startup.sh` builds the reviewed commit, seeds a fresh PostgreSQL database with the 45 exercises, and serves the user/admin sites over Caddy HTTPS with nip.io hostnames. The visible app banner states the deletion deadline. Local accounts and private data are not uploaded.
+
+For the 12 December 2026 session, the owner subsequently extended the deadline to **23:00 IST / 17:30 UTC that day**. Compute Engine's termination time and the `fittribe-deadline` metadata both use `2026-12-12T17:30:00Z`. Changing the platform termination time requires stopping the VM first; restart it only after both values agree. The default creation script still limits new demos to two hours.
 
 The dedicated network exposes only TCP 80/443 to the demo VM. PostgreSQL and API ports stay on the Docker network. The VM has no service account, no Google API scopes, no SSH ingress, and blocks project SSH keys. Fresh random secrets are generated on the VM without printing them. Outbound bandwidth is limited to 5 Mbit/s for the demo. Compute Engine enforces deletion even if the guest script fails; there is no restart that extends the deadline. Confirm available credit, deadline, public web access, certificate issuance and deletion of demo data before running this script. This is a disposable demonstration, not durable hosting.
 
