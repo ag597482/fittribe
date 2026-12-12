@@ -52,7 +52,7 @@ docker run -d --name fittribe-api --network fittribe-demo --restart unless-stopp
   --env-file api.env fittribe-demo:release
 cat > Caddyfile <<EOF
 {
-  email ag597482@gmail.com
+  acme_ca https://acme-v02.api.letsencrypt.org/directory
 }
 ${user_host}, ${admin_host} {
   encode gzip
