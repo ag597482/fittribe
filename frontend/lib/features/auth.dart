@@ -737,6 +737,11 @@ class _AuthScreenState extends State<AuthScreen> {
         icon: Icons.security,
         onPressed: unavailable ? null : submit,
       ),
+      if (s is ConnectedState)
+        TextButton(
+          onPressed: unavailable ? null : () => (s as ConnectedState).signOut(),
+          child: const Text('Log out'),
+        ),
       previewFooter(explore: false),
     ], space: 22),
   );

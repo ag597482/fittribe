@@ -2,8 +2,8 @@
 
 Work proceeds one step at a time at the owner's request. Imported implementation is reusable source, not evidence that later FitTribe milestones are complete.
 
-1. **Project setup:** public `ag597482/fittribe` repository; committed frontend/backend imports; visible FitTribe branding; separate local configuration; setup documentation and verification.
-2. **Account access:** validate phone/password signup, login/logout, profile and password change/reset for this release. No SMS verification.
+1. **Project setup (complete):** public `ag597482/fittribe` repository; committed frontend/backend imports; visible FitTribe branding; separate local configuration; setup documentation and verification.
+2. **Account access (complete locally):** phone/password signup, login/logout, profile and password change/reset verified against the local API and database. No SMS verification. See [verification](step-2-verification.md).
 3. **Today:** daily habits, completion count, workout shortcut and recent progress.
 4. **Habits:** yes/no and numeric goals, weekday schedules, check-ins, streaks, edit/archive.
 5. **Exercise library:** curated exercises with bundled illustrations, instructions and filters.

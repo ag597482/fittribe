@@ -86,7 +86,10 @@ func (s *Server) changePassword(c *gin.Context) {
 			return nil, e
 		}
 		if !platform.CheckPassword(old, in.Current) {
-			return nil, unauthorized
+			return nil, problem(403, "INVALID_PASSWORD", "Current password is incorrect")
+		}
+		if in.Current == in.New {
+			return nil, invalid("Choose a different password")
 		}
 		u, e := one(ctx, tx, "UPDATE users SET password_hash=$2,must_change_password=false,credential_version=credential_version+1,updated_at=$3 WHERE id=$1 RETURNING "+userColumns, p.ID, hash, s.Now())
 		if e != nil {
@@ -139,7 +142,7 @@ func (s *Server) resetPassword(c *gin.Context) {
 		return
 	}
 	if !platform.CheckPassword(s.Config.Admin.PasswordHash, in.AdminPassword) {
-		fail(c, unauthorized)
+		fail(c, problem(403, "INVALID_PASSWORD", "Administrator password is incorrect"))
 		return
 	}
 	hash, e := platform.HashPassword(in.Temporary)

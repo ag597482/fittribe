@@ -4,7 +4,7 @@ Build healthy habits. Keep moving. See your progress.
 
 FitTribe is a lightweight fitness and habit-tracking web app built with Flutter, Go and PostgreSQL. It starts from the owner's existing In Health implementation, with a separate public repository and local development environment.
 
-**Status: step 1 — project setup.** The reusable application and tests are imported and branded. The inherited app includes more features than the agreed first release; feature trimming and end-to-end FitTribe acceptance checks belong to the next steps. No FitTribe cloud deployment exists yet.
+**Status: step 2 — account access verified locally.** Phone/password signup, login/logout, profile updates, password changes and admin-assisted resets work against the local API and database. No SMS verification is included. The inherited app includes more features than the agreed first release; feature trimming and remaining acceptance checks belong to the next steps. No FitTribe cloud deployment exists yet.
 
 ## Repository
 
@@ -58,7 +58,7 @@ make frontend-check
 make backend-check
 ```
 
-Backend tests use a dedicated `fittribe-db` test container and never the development database. The live Flutter smoke test is opt-in and skipped by default; see [development notes](docs/development.md).
+Backend tests use a dedicated `fittribe-db` test container and never the development database. After starting the local backend, `make account-check` exercises the account lifecycle using a disposable account in the local development database, then deletes it. Both live Flutter tests are opt-in and skipped by default; see [development notes](docs/development.md) and [step 2 verification](docs/step-2-verification.md).
 
 ## Release scope
 

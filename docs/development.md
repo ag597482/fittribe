@@ -33,7 +33,13 @@ docker stop fittribe-db
 
 The imported worker handles image jobs and cleanup. Keep `IMAGE_ENABLED=false` for local setup. Later cloud work will replace its relevant cleanup with a finite maintenance task and disable deferred upload routes.
 
-## Optional live test
+## Account acceptance test
+
+After `make backend-up`, run `make account-check` from the repository root. This tests signup, duplicate/invalid credentials, saved sessions, profile edits, password changes, admin-assisted reset, restricted temporary credentials and logout everywhere. It uses the real local API and PostgreSQL, requires the generated `backend/data/admin-initial-password`, and removes its disposable account during teardown. It does not require an exercise catalog. Secrets stay in memory and are not printed.
+
+The target is fixed to localhost port 18081. Do not point it at production. If you selected an admin password interactively instead of generating one, create the ignored password file locally with that same value before running this test; never add credentials to source control.
+
+## Optional broader live test
 
 Only after `make backend-up` and test catalog preparation, run from `frontend/`:
 
