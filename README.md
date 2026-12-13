@@ -4,7 +4,7 @@ Build healthy habits. Keep moving. See your progress.
 
 FitTribe is a lightweight fitness and habit-tracking web app built with Flutter, Go and PostgreSQL. It starts from the owner's existing In Health implementation, with a separate public repository and local development environment.
 
-**Status: step 3 — Today dashboard verified locally.** Accounts and the daily dashboard work against the local API and database. Today shows scheduled habits, check-ins and completion counts, workout shortcuts, and progress over the last seven IST dates. No SMS verification is included. The inherited app includes more features than the agreed first release; feature trimming and remaining acceptance checks belong to the next steps. No FitTribe cloud deployment exists yet.
+**Status: step 4 — habit management verified locally.** Accounts, Today and habit management work against the local API and database. Create yes/no or numeric habits, select weekdays, log daily totals, view streaks, edit goals and archive habits while keeping history. Today includes check-ins, workout shortcuts and seven-day progress. No SMS verification is included. Feature trimming and remaining acceptance checks belong to later steps. No FitTribe cloud deployment exists yet.
 
 ## Repository
 
@@ -58,7 +58,7 @@ make frontend-check
 make backend-check
 ```
 
-Backend tests use a dedicated `fittribe-db` test container and never the development database. After starting the local backend, `make account-check` exercises accounts and `make today-check` exercises the daily dashboard using disposable accounts, then deletes them. All three live Flutter tests are opt-in and skipped by default; see [development notes](docs/development.md), [step 2 verification](docs/step-2-verification.md) and [step 3 verification](docs/step-3-verification.md).
+Backend tests use a dedicated `fittribe-db` test container and never the development database. After starting the local backend, `make account-check`, `make today-check` and `make habit-check` exercise their respective flows using disposable accounts, then delete them. All four live Flutter tests are opt-in and skipped by default; see [development notes](docs/development.md) and [step 4 verification](docs/step-4-verification.md).
 
 ## Release scope
 

@@ -43,6 +43,12 @@ The target is fixed to localhost port 18081. Do not point it at production. If y
 
 After `make backend-up`, run `make today-check` from the repository root. It checks the empty dashboard, binary check-in/undo, numeric targets, persistence through a new login, seven-day totals and account isolation against the real local API. It creates and deletes two disposable accounts, requires no administrator password or seeded exercise catalog, and is fixed to localhost port 18081. Workout aggregation is separately verified in backend integration tests; start/continue shortcuts are covered in widget tests.
 
+## Habit acceptance test
+
+After `make backend-up`, run `make habit-check`. It verifies binary/numeric goals, weekday and target edits, current-rule streak recalculation, reminder preferences, persistence, archive timing/history and account isolation. It uses only the local API, creates two disposable accounts and deletes them at teardown. No seeded catalog or administrator credential is required.
+
+Streaks count consecutive scheduled days under the current target and schedule. Rest days are skipped and an unfinished current day remains open until midnight IST. Editing a target or schedule recalculates historical completion without changing recorded totals. Kind and unit are fixed after creation. Archiving takes effect the next IST date (or the start date if later); the final scheduled day remains editable. The UI history dialog shows the last 30 IST dates, newest first; stored older history is retained.
+
 ## Optional broader live test
 
 Only after `make backend-up` and test catalog preparation, run from `frontend/`:

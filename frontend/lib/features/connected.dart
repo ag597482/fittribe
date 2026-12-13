@@ -198,6 +198,10 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
                     alignment: Alignment.centerLeft,
                     child: Text('Repeat on · IST'),
                   ),
+                  if (h != null)
+                    const Text(
+                      'Type and unit stay fixed. Changing the target or weekdays also recalculates past completion and streaks.',
+                    ),
                   Wrap(
                     spacing: 4,
                     children: [
@@ -268,11 +272,16 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
               onPressed: () {
                 final value = double.tryParse(target.text);
                 if (name.text.trim().isEmpty ||
+                    utf8.encode(name.text.trim()).length > 150 ||
+                    utf8.encode(unit.text.trim()).length > 40 ||
                     days.isEmpty ||
-                    (numeric && (value == null || value <= 0))) {
+                    (numeric &&
+                        (value == null ||
+                            !value.isFinite ||
+                            value <= 0 ||
+                            value > 999999999))) {
                   update(
-                    () => validation =
-                        'Enter a name, a positive target and at least one day.',
+                    () => validation = 'Use a short name and unit, a finite target between 0 and 999999999 (above zero), and at least one day.',
                   );
                   return;
                 }
@@ -321,8 +330,8 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
     });
     if (v == null) return;
     final value = double.tryParse(v.values.single);
-    if (value == null || value < 0) {
-      s.error = 'Enter a valid nonnegative total.';
+    if (value == null || !value.isFinite || value < 0 || value > 999999999) {
+      s.error = 'Enter a finite total between 0 and 999999999.';
       s.notifyListeners();
       return;
     }
@@ -549,6 +558,10 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
               s.go('habit-detail');
             },
           ),
+          Text(
+            'Streak: ${habitStreak(h)}',
+            style: const TextStyle(color: H.green),
+          ),
         ]),
       ),
     ];
@@ -557,14 +570,31 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
   String weekdays(Json h) => (h['weekdays'] as List? ?? [])
       .map((d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d as int])
       .join(', ');
+  String habitStreak(Json h) {
+    final count = h['streak'] ?? 0;
+    return '$count scheduled ${count == 1 ? 'day' : 'days'}';
+  }
+
   List<Widget> habitDetail() {
-    final h = s.selectedRow;
-    if (h == null) return [empty('Select a habit first.')];
-    final current =
-        objects(s.today['habits'])
-            .where((r) => r['id'] == h['id'])
-            .firstOrNull ??
-        h;
+    final selected = s.selectedRow;
+    if (selected == null) return [empty('Select a habit first.')];
+    final refreshed = s.habitRows
+        .where((r) => r['id'] == selected['id'])
+        .firstOrNull;
+    // A save can be acknowledged before a following reminder/refresh request fails.
+    // Prefer fresh rows, but never replace that acknowledged newer version.
+    final h =
+        refreshed != null &&
+            (refreshed['version'] as num? ?? 0) >=
+                (selected['version'] as num? ?? 0)
+        ? refreshed
+        : selected;
+    final freshToday = s.today['date'] == dateKey(istNow);
+    final current = freshToday
+        ? objects(s.today['habits'])
+              .where((r) => r['id'] == h['id'])
+              .firstOrNull
+        : null;
     return [
       title('${h['name']}', subtitle: '${weekdays(h)} · IST'),
       block([
@@ -575,11 +605,25 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
               : 'Complete once',
         ),
         row('Started', '${h['start_date']}'),
+        row('Streak', habitStreak(h)),
+        const Text(
+          'Consecutive scheduled days. Rest days do not break the streak; today stays open until midnight IST.',
+        ),
         if (h['archived_from_date'] != null)
           row('Archived from', '${h['archived_from_date']}'),
       ]),
+      if (current != null)
+        action(
+          h['kind'] == 'binary' && current['completed'] == true
+              ? 'Undo today'
+              : 'Log today',
+          () => log(current),
+        )
+      else
+        empty(
+          freshToday ? 'Not scheduled today.' : 'Refresh before logging today.',
+        ),
       if (h['archived_from_date'] == null) ...[
-        action('Log today', () => log(current)),
         action('Edit habit & reminder', () => editHabit(h), secondary: true),
         TextButton(
           onPressed: s.busy
@@ -600,11 +644,14 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
       action('View logged totals', () async {
         await s.run(() async {
           final logs = await s.api.all('/habits/${h['id']}/logs');
+          logs.sort(
+            (a, b) => '${b['local_date']}'.compareTo('${a['local_date']}'),
+          );
           if (mounted) {
             await showDialog<void>(
               context: context,
               builder: (c) => AlertDialog(
-                title: const Text('Recent logged totals'),
+                title: const Text('Logged totals · last 30 days'),
                 content: SizedBox(
                   width: 450,
                   child: SingleChildScrollView(
