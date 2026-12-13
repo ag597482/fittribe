@@ -1,0 +1,3 @@
+package httpserver
+import("encoding/json";"os";"regexp";"strings";"testing";"github.com/gin-gonic/gin")
+func TestOpenAPIContainsEveryRoute(t *testing.T){s:=testServer(t);raw,e:=os.ReadFile("../../api/openapi.json");if e!=nil{t.Fatal(e)};var doc struct{Paths map[string]map[string]any `json:"paths"`};if e=json.Unmarshal(raw,&doc);e!=nil{t.Fatal(e)};param:=regexp.MustCompile(`:([a-z_]+)`);count:=0;for _,r:=range s.Handler.(*gin.Engine).Routes(){path:=strings.TrimPrefix(r.Path,"/api/v1");path=param.ReplaceAllString(path,"{$1}");if doc.Paths[path][strings.ToLower(r.Method)]==nil{t.Errorf("OpenAPI missing %s %s",r.Method,path)};count++};documented:=0;for _,p:=range doc.Paths{documented+=len(p)};if count!=documented{t.Fatalf("routes %d vs documented %d",count,documented)}}

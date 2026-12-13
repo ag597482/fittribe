@@ -1,0 +1,22 @@
+.PHONY: backend-up backend-stop backend-check frontend-check web-build web-user web-admin
+
+backend-up:
+	$(MAKE) -C backend run
+
+backend-stop:
+	$(MAKE) -C backend stop
+
+backend-check:
+	$(MAKE) -C backend test
+
+frontend-check:
+	cd frontend && flutter pub get && flutter analyze && flutter test
+
+web-build:
+	cd frontend && flutter pub get && flutter build web --release --no-web-resources-cdn --dart-define=API_BASE_URL=http://127.0.0.1:18081/api/v1 --dart-define=ADMIN_WEB_URL=http://127.0.0.1:18083
+
+web-user:
+	python3 -m http.server 18082 --bind 127.0.0.1 --directory frontend/build/web
+
+web-admin:
+	python3 -m http.server 18083 --bind 127.0.0.1 --directory frontend/build/web

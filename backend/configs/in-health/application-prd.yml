@@ -1,0 +1,32 @@
+# Inject secrets at deploy time. Do not put real credentials in this file.
+app:
+  name: fittribe
+  environment: prd
+  listen_addr: ':8081'
+  log_level: info
+postgres:
+  url: '${DATABASE_URL}'
+auth:
+  user_signing_key: '${USER_SIGNING_KEY}'
+  admin_signing_key: '${ADMIN_SIGNING_KEY}'
+admin:
+  id: '${ADMIN_ID}'
+  password_hash: '${ADMIN_PASSWORD_HASH}'
+  credential_version: 1
+http:
+  allowed_origins: []
+  admin_origins: []
+  trusted_proxies: []
+  cookie_secure: true
+media:
+  directory: /app/data/media
+  signing_key: '${MEDIA_SIGNING_KEY}'
+  public_base_url: '${MEDIA_PUBLIC_BASE_URL}'
+image:
+  enabled: false
+  endpoint: '${IMAGE_ENDPOINT}'
+  api_key: '${IMAGE_API_KEY}'
+  model: '${IMAGE_MODEL}'
+  monthly_limit: 0
+  request_cost: 0
+  currency: USD

@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+config.private.yml
+data
+bin
+.git
+coverage.out
+*.test
