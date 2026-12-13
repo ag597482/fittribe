@@ -815,9 +815,9 @@ class ConnectedState extends HealthState {
     route = 'habits';
   });
   Future<bool> logHabit(Json h, double value) => run(() async {
-    final row = objects(today['habits'])
-        .where((r) => r['id'] == h['id'])
-        .firstOrNull;
+    final row = objects(
+      today['date'] == dateKey(istNow) ? today['habits'] : null,
+    ).where((r) => r['id'] == h['id']).firstOrNull;
     final logs = row == null
         ? await api.all(
             '/habits/${h['id']}/logs',

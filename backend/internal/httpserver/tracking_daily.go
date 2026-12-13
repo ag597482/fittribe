@@ -99,7 +99,8 @@ func (s *Server) today(c *gin.Context) {
 	if date == "" {
 		date = platform.Date(s.Now())
 	}
-	if _, e := platform.ParseDate(date); e != nil {
+	day, e := platform.ParseDate(date)
+	if e != nil {
 		fail(c, invalid("Invalid date"))
 		return
 	}
@@ -136,6 +137,10 @@ func (s *Server) today(c *gin.Context) {
 		if len(summaries) > 0 {
 			summary = summaries[0]
 		}
-		return map[string]any{"date": date, "timezone": "Asia/Kolkata", "habits": habits, "habit_totals": map[string]any{"scheduled": len(habits), "completed": completed}, "workouts": workouts, "draft_workout": draft, "latest_saved_summary": summary}, nil
+		recent, e := aggregate(ctx, tx, p.ID, platform.Date(day.AddDate(0, 0, -6)), platform.Date(day.AddDate(0, 0, 1)))
+		if e != nil {
+			return nil, e
+		}
+		return map[string]any{"date": date, "timezone": "Asia/Kolkata", "habits": habits, "habit_totals": map[string]any{"scheduled": len(habits), "completed": completed}, "workouts": workouts, "draft_workout": draft, "latest_saved_summary": summary, "recent_progress": recent}, nil
 	})
 }

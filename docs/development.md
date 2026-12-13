@@ -39,6 +39,10 @@ After `make backend-up`, run `make account-check` from the repository root. This
 
 The target is fixed to localhost port 18081. Do not point it at production. If you selected an admin password interactively instead of generating one, create the ignored password file locally with that same value before running this test; never add credentials to source control.
 
+## Today acceptance test
+
+After `make backend-up`, run `make today-check` from the repository root. It checks the empty dashboard, binary check-in/undo, numeric targets, persistence through a new login, seven-day totals and account isolation against the real local API. It creates and deletes two disposable accounts, requires no administrator password or seeded exercise catalog, and is fixed to localhost port 18081. Workout aggregation is separately verified in backend integration tests; start/continue shortcuts are covered in widget tests.
+
 ## Optional broader live test
 
 Only after `make backend-up` and test catalog preparation, run from `frontend/`:

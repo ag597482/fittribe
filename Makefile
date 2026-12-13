@@ -1,4 +1,4 @@
-.PHONY: backend-up backend-stop backend-check frontend-check account-check web-build web-user web-admin
+.PHONY: backend-up backend-stop backend-check frontend-check account-check today-check web-build web-user web-admin
 
 backend-up:
 	$(MAKE) -C backend run
@@ -14,6 +14,9 @@ frontend-check:
 
 account-check:
 	cd frontend && FITTRIBE_LIVE_ACCOUNTS=1 flutter test --no-pub test/live_account_access_test.dart --reporter expanded
+
+today-check:
+	cd frontend && FITTRIBE_LIVE_TODAY=1 flutter test --no-pub test/live_today_test.dart --reporter expanded
 
 web-build:
 	cd frontend && flutter pub get && flutter build web --release --no-web-resources-cdn --dart-define=API_BASE_URL=http://127.0.0.1:18081/api/v1 --dart-define=ADMIN_WEB_URL=http://127.0.0.1:18083

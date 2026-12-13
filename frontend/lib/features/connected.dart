@@ -332,6 +332,11 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
   Widget habitTile(Json h) => ListTile(
     contentPadding: EdgeInsets.zero,
     leading: IconButton(
+      tooltip: h['kind'] == 'count'
+          ? 'Log ${h['name']}'
+          : h['completed'] == true
+          ? 'Undo ${h['name']}'
+          : 'Complete ${h['name']}',
       onPressed: s.busy ? null : () => log(h),
       icon: Icon(
         h['completed'] == true
@@ -404,69 +409,101 @@ class _ConnectedScreenState extends State<ConnectedScreen> {
       ),
     ],
   );
-  List<Widget> today() => [
-    title(
-      'A little better, every day.',
-      subtitle:
-          'Welcome${s.displayName.isEmpty ? '' : ', ${s.displayName}'} · ${dateKey(istNow)} · IST',
-    ),
-    if (s.profile['notification_enabled'] == true)
-      for (final habit in dueReminders(
-        s.habitRows,
-        s.reminderRows,
-        dateKey(istNow) == s.today['date'] ? objects(s.today['habits']) : [],
-        DateTime.now(),
-      ))
-        ListTile(
-          leading: const Icon(Icons.notifications_active_outlined),
-          title: Text('Reminder: ${habit['name']}'),
-          subtitle: const Text('Due today · IST'),
-          trailing: TextButton(
-            onPressed: s.busy ? null : () => log(habit),
-            child: const Text('Log habit'),
-          ),
+  List<Widget> today() {
+    final date = s.today['date']?.toString();
+    if (date != dateKey(istNow)) {
+      return [
+        title('A little better, every day.'),
+        empty(
+          date == null
+              ? 'Today is unavailable. Refresh to try again.'
+              : 'Last loaded: $date · IST. Refresh to load today’s habits and progress.',
         ),
-    block([
-      Row(
-        children: [
-          Expanded(child: Text('Today’s habits', style: H.serif(23))),
-          Text(
-            '${object(s.today['habit_totals'])['completed'] ?? 0} / ${object(s.today['habit_totals'])['scheduled'] ?? 0}',
-            style: const TextStyle(color: H.green),
-          ),
-        ],
-      ),
-      if (objects(s.today['habits']).isEmpty)
-        empty('No habits scheduled today. Add a habit to start your rhythm.'),
-      ...objects(s.today['habits']).map(habitTile),
-      action(
-        'Create a habit',
-        () => editHabit(),
-        icon: Icons.add,
-        secondary: true,
-      ),
-    ]),
-    block([
+        action('Refresh Today', refresh, icon: Icons.refresh),
+      ];
+    }
+    final recent = object(s.today['recent_progress']);
+    final end = DateTime.tryParse(recent['to']?.toString() ?? '');
+    return [
       title(
-        'Make room for movement',
+        'A little better, every day.',
         subtitle:
-            'Log the sets you complete. Save when your workout is finished.',
+            'Welcome${s.displayName.isEmpty ? '' : ', ${s.displayName}'} · ${dateKey(istNow)} · IST',
       ),
-      row(
-        'Completed today',
-        '${object(s.today['workouts'])['completed'] ?? 0} workouts',
+      if (s.profile['notification_enabled'] == true)
+        for (final habit in dueReminders(
+          s.habitRows,
+          s.reminderRows,
+          dateKey(istNow) == s.today['date'] ? objects(s.today['habits']) : [],
+          DateTime.now(),
+        ))
+          ListTile(
+            leading: const Icon(Icons.notifications_active_outlined),
+            title: Text('Reminder: ${habit['name']}'),
+            subtitle: const Text('Due today · IST'),
+            trailing: TextButton(
+              onPressed: s.busy ? null : () => log(habit),
+              child: const Text('Log habit'),
+            ),
+          ),
+      block([
+        Row(
+          children: [
+            Expanded(child: Text('Today’s habits', style: H.serif(23))),
+            Text(
+              '${object(s.today['habit_totals'])['completed'] ?? 0} / ${object(s.today['habit_totals'])['scheduled'] ?? 0}',
+              style: const TextStyle(color: H.green),
+            ),
+          ],
+        ),
+        if (objects(s.today['habits']).isEmpty)
+          empty('No habits scheduled today. Add a habit to start your rhythm.'),
+        ...objects(s.today['habits']).map(habitTile),
+        action(
+          'Create a habit',
+          () => editHabit(),
+          icon: Icons.add,
+          secondary: true,
+        ),
+      ]),
+      block([
+        title(
+          'Make room for movement',
+          subtitle:
+              'Log the sets you complete. Save when your workout is finished.',
+        ),
+        row(
+          'Completed today',
+          '${object(s.today['workouts'])['completed'] ?? 0} workouts',
+        ),
+        if (s.draftSets.isNotEmpty)
+          const Note('You have an unsent workout draft on this device.'),
+        if (s.catalog.isEmpty && s.draftSets.isEmpty)
+          empty(
+            'No exercises are available yet. Your administrator can publish the exercise library.',
+          )
+        else
+          action(
+            s.draftSets.isEmpty ? 'Start workout' : 'Continue workout',
+            s.beginWorkout,
+            icon: Icons.fitness_center,
+          ),
+        action('Browse exercises', () => s.go('exercises'), secondary: true),
+      ]),
+      title(
+        'Last 7 days',
+        subtitle: end == null
+            ? null
+            : '${recent['from']} – ${dateKey(end.subtract(const Duration(days: 1)))} · IST',
       ),
-      if (s.draftSets.isNotEmpty)
-        const Note('You have an unsent workout draft on this device.'),
-      action(
-        s.draftSets.isEmpty ? 'Start workout' : 'Continue workout',
-        s.beginWorkout,
-        icon: Icons.fitness_center,
-      ),
-      action('Browse exercises', () => s.go('exercises'), secondary: true),
-    ]),
-    action('Your weekly progress', () => s.go('progress'), secondary: true),
-  ];
+      if (recent.isEmpty)
+        empty('Recent progress is unavailable. Refresh to try again.')
+      else
+        metrics(recent),
+      action('Your weekly progress', () => s.go('progress'), secondary: true),
+    ];
+  }
+
   List<Widget> habits() {
     final rows = s.habitRows
         .where(
